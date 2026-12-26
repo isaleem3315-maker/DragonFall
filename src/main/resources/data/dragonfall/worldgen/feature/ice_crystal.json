@@ -1,4 +1,6 @@
 {
- "type": "minecraft:simple_block",
- "to_place": "dragonfall:ice_crystal"
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "Name": "dragonfall:ice_crystal"
+  }
 }

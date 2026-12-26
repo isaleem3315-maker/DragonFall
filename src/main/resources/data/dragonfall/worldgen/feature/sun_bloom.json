@@ -1,4 +1,6 @@
 {
- "type": "minecraft:simple_block",
- "to_place": "dragonfall:sun_bloom"
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "Name": "dragonfall:sun_bloom"
+  }
 }

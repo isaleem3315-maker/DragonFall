@@ -1,4 +1,6 @@
 {
- "type": "minecraft:simple_block",
- "to_place": "dragonfall:fire_flower"
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "Name": "dragonfall:fire_flower"
+  }
 }

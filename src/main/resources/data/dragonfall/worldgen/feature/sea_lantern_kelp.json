@@ -1,4 +1,6 @@
 {
- "type": "minecraft:simple_block",
- "to_place": "dragonfall:sea_lantern_kelp"
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "Name": "dragonfall:sea_lantern_kelp"
+  }
 }
