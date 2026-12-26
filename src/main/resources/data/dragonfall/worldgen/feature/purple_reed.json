@@ -1,6 +1,6 @@
 {
   "type": "minecraft:simple_block",
   "to_place": {
-    "Name": "dragonfall:purple_reed"
+    "id": "dragonfall:purple_reed"
   }
 }

@@ -1,6 +1,6 @@
 {
   "type": "minecraft:simple_block",
   "to_place": {
-    "Name": "dragonfall:glow_mushroom"
+    "id": "dragonfall:glow_mushroom"
   }
 }
