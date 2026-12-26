@@ -13,6 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -42,7 +43,7 @@ public class Weapon extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (player.getCooldowns().isOnCooldown(stack)) return InteractionResult.PASS;
         player.getCooldowns().addCooldown(stack, ability.cooldown);
-        player.swing(hand);
+        player.swing(hand, SwingAnimation.DEFAULT, true);
         if (level.isClientSide()) Dragonfall.shake.accept(ability == Ability.QUAKE ? 5f : 2.5f);
         if (level instanceof ServerLevel l) cast(l, player);
         return InteractionResult.SUCCESS;
@@ -77,7 +78,7 @@ public class Weapon extends Item {
             case QUAKE -> {
                 for (int r = 1; r <= 3; r++) ring(l, p.position().add(0, 0.2, 0), 20 * r, 0.2 * r);
                 l.sendParticles(ParticleTypes.EXPLOSION, p.getX(), p.getY() + 0.5, p.getZ(), 6, 2, 0.2, 2, 0);
-                area(l, p, at, 6, e -> { e.push(0, 0.8, 0); e.hurtMarked = true; });
+                area(l, p, at, 6, e -> { e.push(0, 0.8, 0); e.syncVelocity = true; });
             }
             case SANDSTORM -> {
                 for (int i = 0; i < 3; i++) ring(l, p.position().add(0, 0.3 + i * 0.7, 0), 40, 0.5 - i * 0.1);
@@ -89,7 +90,7 @@ public class Weapon extends Item {
                     Vec3 c = p.position().add(flat.scale(d)).add(0, 0.6, 0);
                     ring(l, c, 24, 0.25);
                     l.sendParticles(ParticleTypes.SPLASH, c.x, c.y, c.z, 40, 1.2, 0.4, 1.2, 0.2);
-                    area(l, p, c, 2, e -> { e.clearFire(); e.push(flat.x * 1.2, 0.4, flat.z * 1.2); e.hurtMarked = true; });
+                    area(l, p, c, 2, e -> { e.clearFire(); e.push(flat.x * 1.2, 0.4, flat.z * 1.2); e.syncVelocity = true; });
                 }
             }
             case VOID_PULL -> {
@@ -97,7 +98,7 @@ public class Weapon extends Item {
                 ring(l, c, 48, 0.3); l.sendParticles(ParticleTypes.PORTAL, c.x, c.y, c.z, 120, 0.5, 0.5, 0.5, 1.2);
                 area(l, p, c, 7, e -> {
                     Vec3 pull = c.subtract(e.position()).normalize().scale(1.1);
-                    e.push(pull.x, pull.y + 0.2, pull.z); e.hurtMarked = true;
+                    e.push(pull.x, pull.y + 0.2, pull.z); e.syncVelocity = true;
                     e.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0));
                 });
             }
@@ -107,7 +108,7 @@ public class Weapon extends Item {
                     l.sendParticles(ParticleTypes.SWEEP_ATTACK, c.x, c.y, c.z, 1, 0, 0, 0, 0);
                     l.sendParticles(fx(), c.x, c.y, c.z, 3, 0.2, 0.2, 0.2, 0.05);
                 }
-                area(l, p, at.add(look.scale(2)), 3.5, e -> e.knockback(1.2, -look.x, -look.z));
+                area(l, p, at.add(look.scale(2)), 3.5, e -> e.knockback(1.2, -look.x, -look.z, l.damageSources().playerAttack(p), 0.0f));
             }
         }
         l.playSound(null, p.getX(), p.getY(), p.getZ(), switch (ability) {
@@ -122,7 +123,7 @@ public class Weapon extends Item {
                 && !(e instanceof net.minecraft.world.entity.decoration.ArmorStand);
     }
 
-    static void launch(Player p, double x, double y, double z) { p.setDeltaMovement(x, y, z); p.hurtMarked = true; }
+    static void launch(Player p, double x, double y, double z) { p.setDeltaMovement(x, y, z); p.syncVelocity = true; }
 
     private void ring(ServerLevel l, Vec3 c, int n, double speed) {
         for (int i = 0; i < n; i++) {

@@ -97,7 +97,7 @@ public final class Armor {
             if (s == Set.ASHEN) { e.igniteForSeconds(6); e.hurtServer(l, l.damageSources().playerAttack(p), 8); }
             if (s == Set.FROST) e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 120, 4));
             if (s == Set.SAND) e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 80, 0));
-            if (s == Set.DRAGONBONE || s == Set.TIDE || s == Set.DRAGONSTEEL) e.knockback(1.8, p.getX() - e.getX(), p.getZ() - e.getZ());
+            if (s == Set.DRAGONBONE || s == Set.TIDE || s == Set.DRAGONSTEEL) e.knockback(1.8, p.getX() - e.getX(), p.getZ() - e.getZ(), l.damageSources().playerAttack(p), 0.0f);
         }
         l.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.PLAYERS, 0.7f, 1.6f);
     }

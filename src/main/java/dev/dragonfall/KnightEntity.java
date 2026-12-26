@@ -123,7 +123,7 @@ public class KnightEntity extends PathfinderMob implements Boss {
         if (a == Attack.LEAP && moveTick == a.warn - 8 && target != null) {
             Vec3 to = target.position().subtract(position());
             setDeltaMovement(to.x * 0.14, 0.5, to.z * 0.14);
-            hurtMarked = true;
+            syncVelocity = true;
         }
         if (moveTick == a.warn) {
             Vec3 front = position().add(ahead.scale(2.2)).add(0, 1, 0);

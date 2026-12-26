@@ -190,7 +190,7 @@ public class DragonEntity extends PathfinderMob implements Boss {
             damage(level, e, m);
             Vec3 away = e.position().subtract(c).normalize();
             e.push(away.x * 0.6, 0.35, away.z * 0.6);
-            e.hurtMarked = true;
+            e.syncVelocity = true;
         }
     }
 
@@ -218,7 +218,7 @@ public class DragonEntity extends PathfinderMob implements Boss {
             }
             case LUNGE -> {
                 setDeltaMovement(ahead.x * 1.6, 0.25, ahead.z * 1.6);
-                hurtMarked = true;
+                syncVelocity = true;
                 area(level, front.add(0, 1, 0), m.reach() * 0.45 * size, m);
             }
             case ORB -> {
@@ -229,7 +229,7 @@ public class DragonEntity extends PathfinderMob implements Boss {
                 area(level, front.add(0, 1, 0), m.reach() * 0.6 * size, m);
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(front, front).inflate(m.reach() * 0.6 * size), this::foe)) {
                     e.push(ahead.x * 0.8, 0.8, ahead.z * 0.8);
-                    e.hurtMarked = true;
+                    e.syncVelocity = true;
                 }
             }
             case LINE -> {
@@ -260,7 +260,7 @@ public class DragonEntity extends PathfinderMob implements Boss {
                 }
                 area(level, at, 4, m);
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(at, at).inflate(4), this::foe)) {
-                    e.push(0, 1.0, 0); e.hurtMarked = true;
+                    e.push(0, 1.0, 0); e.syncVelocity = true;
                 }
             }
             case PULL -> {
@@ -268,7 +268,7 @@ public class DragonEntity extends PathfinderMob implements Boss {
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(m.reach()), this::foe)) {
                     Vec3 in = c.subtract(e.position()).normalize();
                     damage(level, e, m);
-                    e.push(in.x * 1.3, 0.3, in.z * 1.3); e.hurtMarked = true;
+                    e.push(in.x * 1.3, 0.3, in.z * 1.3); e.syncVelocity = true;
                 }
                 burst(level, c.add(0, 1, 0), 3, 80);
             }
@@ -671,7 +671,7 @@ public class DragonEntity extends PathfinderMob implements Boss {
                 case TIDE -> { e.clearFire(); e.push(dir.x, 0.15, dir.z); }
                 case VOID -> e.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 1));
             }
-            e.hurtMarked = true;
+            e.syncVelocity = true;
         }
     }
 

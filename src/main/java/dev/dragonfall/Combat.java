@@ -80,7 +80,7 @@ public final class Combat {
                 r.shot().setOwner(r.by());
                 r.shot().setPos(from.x, from.y, from.z);
                 r.shot().setDeltaMovement(to.scale(2.2));
-                r.shot().hurtMarked = true;
+                r.shot().syncVelocity = true;
             }
             REFLECT.clear();
         });

@@ -36,16 +36,16 @@ public final class Content {
         weapon("moss_hammer", mat, 8, -3.3f, Weapon.Ability.QUAKE);
         weapon("dragonbone_greatsword", mat, 6, -3.0f, Weapon.Ability.CLEAVE);
         Dragonfall.item("dragonbone_pickaxe", p -> new Item(p.pickaxe(mat, 1f, -2.8f)));
-        Dragonfall.item("dragonbone_axe", p -> new AxeItem(mat, 5f, -3f, p));
-        Dragonfall.item("dragonbone_shovel", p -> new ShovelItem(mat, 1.5f, -3f, p));
-        Dragonfall.item("dragonbone_hoe", p -> new HoeItem(mat, -4f, 0f, p));
+        Dragonfall.item("dragonbone_axe", p -> new Item(p.axe(mat, 5f, -3f)));
+        Dragonfall.item("dragonbone_shovel", p -> new Item(p.shovel(mat, 1.5f, -3f)));
+        Dragonfall.item("dragonbone_hoe", p -> new Item(p.hoe(mat, -4f, 0f)));
         weapon("sand_khopesh", mat, 4, -2.3f, Weapon.Ability.SANDSTORM);
         weapon("tide_trident", mat, 4, -2.7f, Weapon.Ability.TIDAL_WAVE);
         weapon("void_scythe", mat, 6, -3.0f, Weapon.Ability.VOID_PULL);
         for (String s : new String[]{"sword", "pickaxe", "axe"}) {
             if (s.equals("sword")) weapon("dragonsteel_sword", mat, 7, -2.4f, Weapon.Ability.CLEAVE);
             else if (s.equals("pickaxe")) Dragonfall.item("dragonsteel_pickaxe", p -> new Item(p.pickaxe(mat, 3f, -2.8f).fireResistant()));
-            else Dragonfall.item("dragonsteel_axe", p -> new AxeItem(mat, 9f, -3f, p.fireResistant()));
+            else Dragonfall.item("dragonsteel_axe", p -> new Item(p.fireResistant().axe(mat, 9f, -3f)));
         }
         Armor.register();
 

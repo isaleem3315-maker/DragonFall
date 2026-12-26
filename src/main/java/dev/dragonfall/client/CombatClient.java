@@ -16,6 +16,7 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.phys.Vec3;
 import org.lwjgl.sdl.SDLScancode;
 
@@ -81,7 +82,7 @@ final class CombatClient {
                 PlayerPose.parryAt = mc.player.tickCount;
                 PlayerPose.freeze = false;
                 PlayerPose.side = -PlayerPose.side; // alternate left and right
-                mc.player.swing(InteractionHand.MAIN_HAND);
+                mc.player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, true);
                 ClientPlayNetworking.send(Combat.Parry.INSTANCE);
             }
             while (dash.consumeClick()) if (mc.player != null && dashWait == 0 && mc.player.getVehicle() == null) {

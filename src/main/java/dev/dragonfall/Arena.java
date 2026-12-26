@@ -114,7 +114,7 @@ public final class Arena {
             if (!level.isClientSide()) {
                 held.shrink(12);
                 ItemStack chart = new ItemStack(Content.item("arena_chart"));
-                if (!player.getInventory().add(chart)) player.drop(chart, false);
+                if (!player.getInventory().add(chart)) player.drop(chart, false, net.minecraft.util.Prediction.SERVER_ONLY);
                 level.playSound(null, v.blockPosition(), SoundEvents.VILLAGER_YES, v.getSoundSource(), 1f, 1f);
             }
             return InteractionResult.SUCCESS;
