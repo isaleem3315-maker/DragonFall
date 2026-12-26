@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "G G",
+  "S S",
+  "SSS"
+ ],
+ "key": {
+  "G": "minecraft:gold_ingot",
+  "S": "minecraft:cobblestone"
+ },
+ "result": {
+  "id": "dragonfall:incubator",
+  "count": 1
+ }
+}

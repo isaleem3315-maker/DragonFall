@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "###",
+  "# #",
+  "# #"
+ ],
+ "key": {
+  "#": "dragonfall:tide_scale"
+ },
+ "result": {
+  "id": "dragonfall:tide_leggings",
+  "count": 1
+ }
+}

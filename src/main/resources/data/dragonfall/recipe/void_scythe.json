@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "VVH",
+  " BQ",
+  " B "
+ ],
+ "key": {
+  "V": "dragonfall:void_scale",
+  "H": "dragonfall:void_heart",
+  "B": "dragonfall:dragonbone",
+  "Q": "dragonfall:dragon_blood"
+ },
+ "result": {
+  "id": "dragonfall:void_scythe",
+  "count": 1
+ }
+}

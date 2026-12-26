@@ -1,0 +1,82 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "dragonfall:block/incubator"
+   }
+  },
+  {
+   "when": {
+    "fuel": "1|2|3|4|5|6|7|8|9|10"
+   },
+   "apply": {
+    "model": "dragonfall:block/incubator_fuel"
+   }
+  },
+  {
+   "when": {
+    "egg": "1"
+   },
+   "apply": {
+    "model": "dragonfall:block/incubator_egg_ember"
+   }
+  },
+  {
+   "when": {
+    "egg": "2"
+   },
+   "apply": {
+    "model": "dragonfall:block/incubator_egg_frost"
+   }
+  },
+  {
+   "when": {
+    "egg": "3"
+   },
+   "apply": {
+    "model": "dragonfall:block/incubator_egg_storm"
+   }
+  },
+  {
+   "when": {
+    "egg": "4"
+   },
+   "apply": {
+    "model": "dragonfall:block/incubator_egg_moss"
+   }
+  },
+  {
+   "when": {
+    "egg": "5"
+   },
+   "apply": {
+    "model": "dragonfall:block/incubator_egg_sand"
+   }
+  },
+  {
+   "when": {
+    "egg": "6"
+   },
+   "apply": {
+    "model": "dragonfall:block/incubator_egg_tide"
+   }
+  },
+  {
+   "when": {
+    "egg": "7"
+   },
+   "apply": {
+    "model": "dragonfall:block/incubator_egg_void"
+   }
+  },
+  {
+   "when": {
+    "progress": "7|8|9|10",
+    "egg": "1|2|3|4|5|6|7"
+   },
+   "apply": {
+    "model": "dragonfall:block/incubator_cracks"
+   }
+  }
+ ]
+}

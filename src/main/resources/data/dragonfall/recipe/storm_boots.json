@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "# #",
+  "# #"
+ ],
+ "key": {
+  "#": "dragonfall:storm_scale"
+ },
+ "result": {
+  "id": "dragonfall:storm_boots",
+  "count": 1
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  " F ",
+  "G G",
+  " G "
+ ],
+ "key": {
+  "F": "dragonfall:wolf_fang",
+  "G": "minecraft:gold_ingot"
+ },
+ "result": {
+  "id": "dragonfall:ember_ring",
+  "count": 1
+ }
+}

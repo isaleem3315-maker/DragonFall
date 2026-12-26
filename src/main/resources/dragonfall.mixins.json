@@ -1,0 +1,1 @@
+{"required": true, "package": "dev.dragonfall.mixin", "compatibilityLevel": "JAVA_25", "mixins": ["OverworldBiomeMixin"], "injectors": {"defaultRequire": 1}, "client": ["HumanoidModelMixin"]}

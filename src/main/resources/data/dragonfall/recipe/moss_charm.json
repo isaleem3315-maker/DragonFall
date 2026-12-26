@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  " H ",
+  "H H",
+  " E "
+ ],
+ "key": {
+  "H": "dragonfall:ox_hide",
+  "E": "minecraft:emerald"
+ },
+ "result": {
+  "id": "dragonfall:moss_charm",
+  "count": 1
+ }
+}

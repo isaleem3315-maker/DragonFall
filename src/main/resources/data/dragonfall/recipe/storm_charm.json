@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  " G ",
+  "G G",
+  " H "
+ ],
+ "key": {
+  "H": "dragonfall:ram_horn",
+  "G": "minecraft:copper_ingot"
+ },
+ "result": {
+  "id": "dragonfall:storm_charm",
+  "count": 1
+ }
+}

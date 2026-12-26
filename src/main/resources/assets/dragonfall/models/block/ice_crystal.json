@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cross",
+ "textures": {
+  "cross": "dragonfall:block/ice_crystal"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "###",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": "dragonfall:dragonbone"
+ },
+ "result": {
+  "id": "dragonfall:dragonbone_block",
+  "count": 1
+ }
+}

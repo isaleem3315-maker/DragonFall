@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "#Q#",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": "dragonfall:moss_scale",
+  "Q": "dragonfall:dragon_blood"
+ },
+ "result": {
+  "id": "dragonfall:moss_plate",
+  "count": 1
+ }
+}

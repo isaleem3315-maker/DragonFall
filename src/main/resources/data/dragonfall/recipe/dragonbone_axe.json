@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "BB",
+  "BS",
+  " S"
+ ],
+ "key": {
+  "S": "minecraft:stick",
+  "B": "dragonfall:dragonbone"
+ },
+ "result": {
+  "id": "dragonfall:dragonbone_axe",
+  "count": 1
+ }
+}

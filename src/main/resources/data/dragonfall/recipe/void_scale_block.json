@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "###",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": "dragonfall:void_scale"
+ },
+ "result": {
+  "id": "dragonfall:void_scale_block",
+  "count": 1
+ }
+}

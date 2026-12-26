@@ -1,0 +1,17 @@
+{
+ "values": [
+  "dragonfall:dragonbone_block",
+  "dragonfall:treasure_pile",
+  "dragonfall:silver_ore",
+  "dragonfall:sapphire_ore",
+  "dragonfall:dragonsteel_block",
+  "dragonfall:ember_scale_block",
+  "dragonfall:frost_scale_block",
+  "dragonfall:storm_scale_block",
+  "dragonfall:moss_scale_block",
+  "dragonfall:sand_scale_block",
+  "dragonfall:tide_scale_block",
+  "dragonfall:void_scale_block",
+  "dragonfall:incubator"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "###",
+  "# #"
+ ],
+ "key": {
+  "#": "dragonfall:void_scale"
+ },
+ "result": {
+  "id": "dragonfall:void_helmet",
+  "count": 1
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/handheld",
+ "textures": {
+  "layer0": "dragonfall:item/dragonbone_shovel"
+ }
+}

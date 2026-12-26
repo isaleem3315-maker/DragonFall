@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "  G",
+  " B ",
+  "B  "
+ ],
+ "key": {
+  "G": "minecraft:gold_ingot",
+  "B": "dragonfall:dragonbone"
+ },
+ "result": {
+  "id": "dragonfall:dragon_staff",
+  "count": 1
+ }
+}

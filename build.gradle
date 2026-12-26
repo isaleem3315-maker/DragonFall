@@ -1,0 +1,130 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+repositories {
+	// Add repositories to retrieve artifacts from in here.
+	// You should only use this when depending on other mods because
+	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
+	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
+	// for more information about repositories.
+}
+
+dependencies {
+	// To change the versions see the gradle.properties file
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	// Fabric API. This is technically optional, but you probably want it anyway.
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
+	// if it is present.
+	// If you remove this line, sources will not be generated.
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	
+}
+
+// configure the maven publication
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
+
+	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
+	repositories {
+		// Add repositories to publish to here.
+		// Notice: This block does NOT have the same function as the block in the top level.
+		// The repositories here will be used for publishing your artifact, not for
+		// retrieving dependencies.
+	}
+}
+
+
+// Catch malformed asset JSON and broken custom meshes before a release is packaged.
+tasks.register("verifyModResources") {
+    inputs.dir("src/main/resources")
+    doLast {
+        def resourcesDir = file("src/main/resources")
+        def jsonParser = new groovy.json.JsonSlurper()
+        fileTree(resourcesDir).matching { include "**/*.json" }.files.each { jsonFile ->
+            try {
+                jsonParser.parse(jsonFile)
+            } catch (Exception ex) {
+                throw new GradleException("Invalid JSON resource: ${jsonFile}", ex)
+            }
+        }
+
+        def meshFile = file("src/main/resources/assets/dragonfall/mesh/crimson_knight.bin")
+        if (!meshFile.isFile()) {
+            throw new GradleException("Missing Crimson Knight mesh: ${meshFile}")
+        }
+        byte[] bytes = meshFile.bytes
+        if (bytes.length < 112) {
+            throw new GradleException("Crimson Knight mesh header is truncated")
+        }
+        def data = java.nio.ByteBuffer.wrap(bytes).order(java.nio.ByteOrder.BIG_ENDIAN)
+        for (int i = 0; i < 27; i++) {
+            if (!Float.isFinite(data.getFloat(i * 4))) {
+                throw new GradleException("Crimson Knight mesh has an invalid bone pivot at float ${i}")
+            }
+        }
+        int triangles = data.getInt(108)
+        long expectedBytes = 112L + triangles * 3L * 34L
+        if (triangles <= 0 || expectedBytes != bytes.length) {
+            throw new GradleException("Crimson Knight mesh size/count mismatch: ${triangles} triangles, ${bytes.length} bytes")
+        }
+        int offset = 112
+        for (int i = 0; i < triangles * 3; i++) {
+            for (int component = 0; component < 8; component++) {
+                float value = data.getFloat(offset + component * 4)
+                if (!Float.isFinite(value)) {
+                    throw new GradleException("Crimson Knight mesh has a non-finite vertex at index ${i}")
+                }
+            }
+            int bone = Byte.toUnsignedInt(bytes[offset + 32])
+            int glow = Byte.toUnsignedInt(bytes[offset + 33])
+            if (bone >= 9 || glow > 1) {
+                throw new GradleException("Crimson Knight mesh has an invalid bone/glow flag at vertex ${i}")
+            }
+            offset += 34
+        }
+
+        def metadata = jsonParser.parse(file("src/main/resources/fabric.mod.json"))
+        if (metadata.id != "dragonfall" || metadata.depends.minecraft != "~${project.minecraft_version}") {
+            throw new GradleException("fabric.mod.json mod id / Minecraft version does not match gradle.properties")
+        }
+        logger.lifecycle("Verified ${fileTree(resourcesDir).matching { include '**/*.json' }.files.size()} JSON files and ${triangles} Crimson Knight mesh triangles.")
+    }
+}
+
+tasks.named("check") {
+    dependsOn("verifyModResources")
+}

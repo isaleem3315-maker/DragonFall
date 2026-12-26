@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "MMM",
+  "MBM",
+  " BQ"
+ ],
+ "key": {
+  "M": "dragonfall:moss_scale",
+  "B": "dragonfall:dragonbone",
+  "Q": "dragonfall:dragon_blood"
+ },
+ "result": {
+  "id": "dragonfall:moss_hammer",
+  "count": 1
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "BF",
+  "FB"
+ ],
+ "key": {
+  "B": "dragonfall:dragonbone",
+  "F": "minecraft:beef"
+ },
+ "result": {
+  "id": "dragonfall:dragon_meal",
+  "count": 2
+ }
+}

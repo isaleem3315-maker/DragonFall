@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "IQ",
+  "I ",
+  "B "
+ ],
+ "key": {
+  "I": "dragonfall:dragonsteel_ingot",
+  "B": "dragonfall:dragonbone",
+  "Q": "dragonfall:dragon_blood"
+ },
+ "result": {
+  "id": "dragonfall:dragonsteel_sword",
+  "count": 1
+ }
+}

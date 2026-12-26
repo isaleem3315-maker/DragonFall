@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "dragonfall:void"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "dragonfall:void"
+   }
+  ]
+ }
+}

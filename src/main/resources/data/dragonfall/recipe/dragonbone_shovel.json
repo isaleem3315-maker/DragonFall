@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "B",
+  "S",
+  "S"
+ ],
+ "key": {
+  "S": "minecraft:stick",
+  "B": "dragonfall:dragonbone"
+ },
+ "result": {
+  "id": "dragonfall:dragonbone_shovel",
+  "count": 1
+ }
+}

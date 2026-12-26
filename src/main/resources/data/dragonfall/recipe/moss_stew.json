@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "CM",
+  " W"
+ ],
+ "key": {
+  "C": "dragonfall:glow_mushroom",
+  "M": "minecraft:brown_mushroom",
+  "W": "minecraft:bowl"
+ },
+ "result": {
+  "id": "dragonfall:moss_stew",
+  "count": 1
+ }
+}

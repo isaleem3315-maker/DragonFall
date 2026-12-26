@@ -1,0 +1,9 @@
+{
+ "type": "minecraft:smelting",
+ "cookingtime": 200,
+ "experience": 0.7,
+ "ingredient": "dragonfall:dragon_flesh",
+ "result": {
+  "id": "dragonfall:cooked_dragon_flesh"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "BD"
+ ],
+ "key": {
+  "B": "minecraft:cooked_beef",
+  "D": "dragonfall:fire_pepper"
+ },
+ "result": {
+  "id": "dragonfall:dragon_jerky",
+  "count": 2
+ }
+}

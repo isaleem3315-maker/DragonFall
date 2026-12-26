@@ -1,0 +1,24 @@
+{
+ "schemaVersion": 1,
+ "id": "dragonfall",
+ "version": "${version}",
+ "name": "Dragonfall",
+ "environment": "*",
+ "entrypoints": {
+  "main": [
+   "dev.dragonfall.Dragonfall"
+  ],
+  "client": [
+   "dev.dragonfall.client.DragonfallClient"
+  ]
+ },
+ "depends": {
+  "fabricloader": ">=0.19.5",
+  "minecraft": "~26.3",
+  "java": ">=25",
+  "fabric-api": "*"
+ },
+ "mixins": [
+  "dragonfall.mixins.json"
+ ]
+}

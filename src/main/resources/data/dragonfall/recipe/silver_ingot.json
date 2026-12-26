@@ -1,0 +1,9 @@
+{
+ "type": "minecraft:smelting",
+ "cookingtime": 200,
+ "experience": 0.7,
+ "ingredient": "dragonfall:silver_ore",
+ "result": {
+  "id": "dragonfall:silver_ingot"
+ }
+}

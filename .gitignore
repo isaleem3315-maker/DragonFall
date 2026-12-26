@@ -1,0 +1,20 @@
+# Gradle / build outputs
+.gradle/
+build/
+run/
+OUTPUT/
+build_log.txt
+
+# IDE and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local settings and secrets
+local.properties
+.env
+.env.*
+
+# Accidental compiler argument dumps
+javac.*.args

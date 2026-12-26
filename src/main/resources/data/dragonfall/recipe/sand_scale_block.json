@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "###",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": "dragonfall:sand_scale"
+ },
+ "result": {
+  "id": "dragonfall:sand_scale_block",
+  "count": 1
+ }
+}
